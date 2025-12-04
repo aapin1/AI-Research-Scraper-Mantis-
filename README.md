@@ -132,6 +132,3 @@ The pipeline is designed to be as deterministic as possible given the external w
 - The scraper respects `robots.txt` for each domain and will skip URLs that are disallowed for the user agent.
 - Only public research / policy content is targeted; no authenticated or user-specific data is accessed.
 
-## License
-
-TBD – add an explicit license here if and when you decide how you want the code and generated datasets to be shared.
