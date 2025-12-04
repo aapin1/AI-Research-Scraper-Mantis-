@@ -388,11 +388,6 @@ def build_manifest(config: PipelineConfig) -> list[ManifestRow]:
         all_rows.extend(seed_rows)
         next_id += len(seed_rows)
 
-    # Add the local XLSX entry as the final row so that its identifier
-    # is stable across runs even if upstream seeds change slightly.
-    local_rows = _add_local_xlsx_row(config, next_id=next_id)
-    all_rows.extend(local_rows)
-
     # Deterministic ordering: rows are already appended in seed order,
     # and we do not shuffle them.
     _write_manifest_csv(config.manifest_path, all_rows)
